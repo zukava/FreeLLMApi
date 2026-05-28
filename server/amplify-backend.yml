@@ -1,0 +1,26 @@
+specVersion: 1.0
+
+backend:
+  image:
+    dockerfile: Dockerfile
+    context: .
+  build:
+    steps:
+      - run: npm ci
+      - run: npm run build
+      - run: npm prune --production
+
+compute:
+  type: lambda
+  memory: 512
+  timeout: 30
+  environment:
+    variables:
+      NODE_ENV: production
+      DATABASE_PATH: /tmp/data.db
+
+api:
+  routes:
+    - path: /api/*
+      method: ANY
+      entrypoint: dist/index.js

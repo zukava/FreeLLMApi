@@ -1,0 +1,18 @@
+{
+  "projectName": "freellmapi",
+  "appId": "YOUR_APP_ID",
+  "envName": "prod",
+  "defaultEditor": "vscode",
+  "providers": {
+    "awscloudformation": {
+      "AuthRole": {
+        "RoleName": "amplify-freellmapi-prod-AuthRole",
+        "RoleArn": "YOUR_AUTH_ROLE_ARN"
+      },
+      "UnauthRole": {
+        "RoleName": "amplify-freellmapi-prod-UnauthRole",
+        "RoleArn": "YOUR_UNAUTH_ROLE_ARN"
+      }
+    }
+  }
+}
