@@ -1,0 +1,36 @@
+version: 1
+applications:
+  - appRoot: client
+    env:
+      variables:
+        NODE_ENV: production
+    frontend:
+      phases:
+        build:
+          commands:
+            - npm ci
+            - npm run build
+      artifacts:
+        baseDirectory: dist
+        files:
+          - '**/*'
+      cache:
+        paths:
+          - node_modules/**/*
+  - appRoot: server
+    backend:
+      phases:
+        build:
+          commands:
+            - npm ci
+            - npm run build
+      artifacts:
+        baseDirectory: dist
+        files:
+          - '**/*'
+          - '../package*.json'
+          - '../server/package*.json'
+        name: ServerBuild
+      cache:
+        paths:
+          - node_modules/**/*
